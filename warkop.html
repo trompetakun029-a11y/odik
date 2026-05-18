@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warkop Mas Sodik</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+header{
+background:#7a0000;
+padding:18px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+header h1{
+font-size:30px;
+}
+
+.search-box{
+padding:15px;
+background:#1a1a1a;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+outline:none;
+background:#2a2a2a;
+color:white;
+}
+
+.container{
+padding:15px;
+}
+
+.section-title{
+margin:20px 0 15px;
+font-size:24px;
+color:#ff4d4d;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:15px;
+}
+
+.card{
+background:#1e1e1e;
+border-radius:12px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:120px;
+object-fit:cover;
+}
+
+.card-content{
+padding:10px;
+}
+
+.card-content h3{
+font-size:16px;
+margin-bottom:6px;
+}
+
+.price{
+color:#ff6666;
+margin-bottom:8px;
+font-size:14px;
+font-weight:bold;
+}
+
+.btn{
+width:100%;
+padding:8px;
+border:none;
+background:#990000;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.cart{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#990000;
+padding:14px;
+border-radius:50%;
+font-size:20px;
+cursor:pointer;
+}
+
+.cart-count{
+position:absolute;
+top:-5px;
+right:-5px;
+background:white;
+color:red;
+font-size:12px;
+padding:3px 7px;
+border-radius:50%;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:#1f1f1f;
+padding:20px;
+border-radius:10px;
+width:90%;
+max-width:400px;
+max-height:90vh;
+overflow:auto;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+padding-bottom:10px;
+border-bottom:1px solid #333;
+}
+
+.total{
+margin:15px 0;
+font-size:18px;
+color:#ff6666;
+font-weight:bold;
+}
+
+select,input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#2a2a2a;
+color:white;
+}
+
+.qris{
+display:none;
+text-align:center;
+margin-top:15px;
+}
+
+.qris img{
+width:200px;
+background:white;
+padding:8px;
+border-radius:10px;
+}
+
+.close-btn{
+background:#444;
+margin-top:10px;
+}
+
+footer{
+margin-top:30px;
+padding:15px;
+text-align:center;
+background:#1a0000;
+font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>☕ Warkop Mas Sodik</h1>
+</header>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Cari menu...">
+</div>
+
+<div class="container">
+
+<h2 class="section-title">🍛 Makanan</h2>
+<div class="menu-grid">
+
+<div class="card"><img src=https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1000&auto=format&fit=cropdiv class="card-content"><h3>Nasi Goreng</h3><div class="price">Rp 25.000</div><button class="btn" onclick="addToCart('Nasi Goreng',25000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-791f8d03-c5d6-4762-b2db-83dda47680d2.jpg"><div class="card-content"><h3>Mie Pedas</h3><div class="price">Rp 20.000</div><button class="btn" onclick="addToCart('Mie Pedas',20000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/member/2026-05-18-2290893f-24de-4416-b0e8-ffee99a83777.jpg"><div class="card-content"><h3>Ayam Geprek</h3><div class="price">Rp 23.000</div><button class="btn" onclick="addToCart('Ayam Geprek',23000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-5caac520-7860-4717-a362-c19286171394.jpg"><div class="card-content"><h3>Rice Bowl</h3><div class="price">Rp 30.000</div><button class="btn" onclick="addToCart('Rice Bowl',30000)">Tambah</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1529563021893-cc83c992d75d?q=80&w=1000&auto=format&fit=crop"><div class="card-content"><h3>Sate Ayam</h3><div class="price">Rp 27.000</div><button class="btn" onclick="addToCart('Sate Ayam',27000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-f27d34c8-49fb-48ad-b600-1d24b71840ae.jpg"><div class="card-content"><h3>Bakso</h3><div class="price">Rp 18.000</div><button class="btn" onclick="addToCart('Bakso',18000)">Tambah</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200"><div class="card-content"><h3>Burger</h3><div class="price">Rp 32.000</div><button class="btn" onclick="addToCart('Burger',32000)">Tambah</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200"><div class="card-content"><h3>Pizza</h3><div class="price">Rp 35.000</div><button class="btn" onclick="addToCart('Pizza',35000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-7c709999-391d-496a-b04e-d9bbbc618601.jpg"><div class="card-content"><h3>Chicken Katsu</h3><div class="price">Rp 29.000</div><button class="btn" onclick="addToCart('Chicken Katsu',29000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-1cb913c9-5710-421d-8596-e57060e9f4c1.jpg"><div class="card-content"><h3>Kentang Goreng</h3><div class="price">Rp 15.000</div><button class="btn" onclick="addToCart('Kentang Goreng',15000)">Tambah</button></div></div>
+
+</div>
+
+<h2 class="section-title">🥤 Minuman</h2>
+<div class="menu-grid">
+
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-17-c7d1ffb7-3dca-4465-ac11-90f6759e4cf5.jpg"><div class="card-content"><h3>Es Kopi Susu</h3><div class="price">Rp 18.000</div><button class="btn" onclick="addToCart('Es Kopi Susu',18000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-ebf58b0b-2bae-41fb-b20b-9184758e2e2f.jpg"><div class="card-content"><h3>Cappuccino</h3><div class="price">Rp 22.000</div><button class="btn" onclick="addToCart('Cappuccino',22000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-cc6634a6-10ac-4700-a136-e2ca65f7ae6c.jpg"><div class="card-content"><h3>Matcha Latte</h3><div class="price">Rp 24.000</div><button class="btn" onclick="addToCart('Matcha Latte',24000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-f3a71379-89bb-4e6d-a31e-f796557a3efc.jpg"><div class="card-content"><h3>Chocolate Milk</h3><div class="price">Rp 20.000</div><button class="btn" onclick="addToCart('Chocolate Milk',20000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-950223db-acf0-405c-97f8-f9b074ebd8d9.jpg"><div class="card-content"><h3>Thai Tea</h3><div class="price">Rp 17.000</div><button class="btn" onclick="addToCart('Thai Tea',17000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-31f2f8f8-96b1-454f-83c1-c66e7b64aeb4.jpg"><div class="card-content"><h3>Lemon Tea</h3><div class="price">Rp 14.000</div><button class="btn" onclick="addToCart('Lemon Tea',14000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-4bb09cb8-fc5c-4c2c-b68c-1225e2a0d74d.jpg"><div class="card-content"><h3>Americano</h3><div class="price">Rp 20.000</div><button class="btn" onclick="addToCart('Americano',20000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-f51135ac-a45a-45b6-9e04-012715c7ccbe.jpg"><div class="card-content"><h3>Red Velvet</h3><div class="price">Rp 23.000</div><button class="btn" onclick="addToCart('Red Velvet',23000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-a87f8072-8927-4445-a9fd-7376302819ea.jpg"><div class="card-content"><h3>Taro Latte</h3><div class="price">Rp 21.000</div><button class="btn" onclick="addToCart('Taro Latte',21000)">Tambah</button></div></div>
+<div class="card"><img src="https://cdn.phototourl.com/free/2026-05-18-5b2513ea-f4e5-4ccd-a7e9-bfb32e17d31c.jpg"><div class="card-content"><h3>Milkshake Oreo</h3><div class="price">Rp 26.000</div><button class="btn" onclick="addToCart('Milkshake Oreo',26000)">Tambah</button></div></div>
+
+</div>
+</div>
+
+<div class="cart" onclick="openCart()">
+<i class="fa-solid fa-cart-shopping"></i>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>Keranjang</h2>
+<div id="cartItems"></div>
+<div class="total" id="totalPrice">Total: Rp 0</div>
+
+<select id="payment" onchange="showQRIS()">
+<option value="">Pilih Pembayaran</option>
+<option>DANA</option>
+<option>OVO</option>
+<option>GoPay</option>
+<option>Transfer Bank</option>
+<option>COD</option>
+<option>Tunai</option>
+<option>QRIS</option>
+</select>
+
+<div class="qris" id="qrisBox">
+<h3>QRIS</h3>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=WARKOPSS">
+</div>
+
+<input type="text" placeholder="Nama">
+<input type="text" placeholder="Nomor Meja">
+
+<button class="btn" onclick="checkout()">Bayar</button>
+<button class="btn close-btn" onclick="closeCart()">Tutup</button>
+</div>
+</div>
+
+<footer>
+© 2026 Warkop SS
+</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+cart.push({name,price});
+updateCart();
+}
+
+function updateCart(){
+document.getElementById('cartCount').innerText=cart.length;
+let cartItems=document.getElementById('cartItems');
+cartItems.innerHTML='';
+let total=0;
+
+cart.forEach((item,index)=>{
+total+=item.price;
+cartItems.innerHTML+=`
+<div class="cart-item">
+<div>
+<b>${item.name}</b><br>
+Rp ${item.price.toLocaleString()}
+</div>
+<button onclick="removeItem(${index})" style="background:red;border:none;color:white;padding:5px 8px;border-radius:5px;cursor:pointer;">X</button>
+</div>`;
+});
+
+document.getElementById('totalPrice').innerText='Total: Rp '+total.toLocaleString();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById('popup').style.display='flex';
+}
+
+function closeCart(){
+document.getElementById('popup').style.display='none';
+}
+
+function showQRIS(){
+let payment=document.getElementById('payment').value;
+if(payment==='QRIS'){
+document.getElementById('qrisBox').style.display='block';
+}else{
+document.getElementById('qrisBox').style.display='none';
+}
+}
+
+function checkout(){
+if(cart.length===0){
+alert('Keranjang kosong');
+return;
+}
+alert('Pesanan berhasil');
+cart=[];
+updateCart();
+closeCart();
+}
+
+document.getElementById('search').addEventListener('keyup',function(){
+let value=this.value.toLowerCase();
+let cards=document.querySelectorAll('.card');
+
+cards.forEach(card=>{
+let text=card.innerText.toLowerCase();
+if(text.includes(value)){
+card.style.display='block';
+}else{
+card.style.display='none';
+}
+});
+});
+</script>
+
+</body>
+</html>
+```
